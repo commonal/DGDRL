@@ -1,1 +1,1 @@
-"""Selected core routines from DGDRL."""
+"""DGDRL for implicit-feedback recommendation."""

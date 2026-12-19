@@ -3,9 +3,14 @@ import numpy as np
 
 def split_bacth_items(items, popular):
     """Sort batch occurrences by training interaction count and split at floor(n/2). Historical spelling is retained. Caller deduplicates each half separately."""
-    G1, G2 = ([], [])
-    items_sorted = list(np.array(items)[np.argsort(np.array(popular)[items])])
-    num = int(len(items_sorted) / 2)
-    G1.extend(items_sorted[0:num])
-    G2.extend(items_sorted[num:])
-    return (np.array(G1), np.array(G2))
+    items = np.asarray(items)
+    ordered = items[np.argsort(np.asarray(popular)[items])]
+    return ordered[:len(items)//2], ordered[len(items)//2:]
+
+
+def median_groups(ids, counts):
+    """Partition distinct IDs. Median ties go to the high-count group."""
+    ids = np.unique(ids)
+    degrees = np.asarray(counts)[ids]
+    high = degrees >= np.median(degrees)
+    return ids[high], ids[~high]

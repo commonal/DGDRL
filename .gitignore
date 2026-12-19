@@ -6,3 +6,12 @@ cache/
 *.npz
 *.pt
 *.pth
+data/
+runs/
+*.log
+*.zip
+*.csv
+*.npy
+*.pkl
+.idea/
+.vscode/
