@@ -1,0 +1,23 @@
+{
+  "seed": 12345,
+  "bpr_num_neg": 1,
+  "batch_size": 2048,
+  "emb_size": 64,
+  "EarlyStop": 10,
+  "num_epoch": 100,
+  "layers": 6,
+  "decay": 0.0001,
+  "lr": 0.001,
+  "eps": 0.2,
+  "temperature": 0.2,
+  "cl_rate": 10.0,
+  "align_reg": 50.0,
+  "lambda1": 0.6,
+  "lambda2": 0.6,
+  "gamma": 0.2,
+  "alpha": 0.8,
+  "f1": 0.5,
+  "f2": 0.9,
+  "f3": 0.8,
+  "f4": 2.2
+}
